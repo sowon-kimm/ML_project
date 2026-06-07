@@ -1,0 +1,10 @@
+metric,value,description
+validity,1.0,valid generated formulas / generated candidates
+uniqueness,1.0,unique generated candidates / generated candidates
+novelty,1.0,candidates absent from training DB / generated candidates
+internal_diversity,6.206477962085132,mean pairwise distance in composition descriptor space
+train_diversity,6.378126756018651,training-set mean pairwise descriptor distance
+relative_diversity,0.9730878986104274,generated diversity / training diversity
+element_js_divergence,0.12202559152610605,Jensen-Shannon divergence between training and generated element distributions
+mean_nearest_train_distance,2.286761205072339,average generated-to-nearest-training descriptor distance
+median_nearest_train_distance,2.0736557902808457,median generated-to-nearest-training descriptor distance

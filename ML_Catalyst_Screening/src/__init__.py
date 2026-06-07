@@ -1,0 +1,1 @@
+"""HER catalyst screening package."""
