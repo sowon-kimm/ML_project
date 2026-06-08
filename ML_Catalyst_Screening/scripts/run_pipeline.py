@@ -13,13 +13,11 @@ import pandas as pd
 
 from src.cathub_client import fetch_her_adsorption, filter_strict_hstar_rows
 from src.config import (
-    FEATURE_PATH,
     GENERATED_PATH,
     MODEL_DIR,
     RAW_HER_PATH,
     ensure_dirs,
 )
-from src.features import build_feature_table
 from src.novelty import add_novelty_flags
 from src.vae import generate_candidates, load_vae, save_vae, train_vae
 
@@ -35,13 +33,6 @@ def _load_raw() -> pd.DataFrame:
     if not RAW_HER_PATH.exists():
         raise FileNotFoundError(f"{RAW_HER_PATH} not found. Run: python scripts/run_pipeline.py fetch")
     return filter_strict_hstar_rows(pd.read_csv(RAW_HER_PATH))
-
-
-def _build_features() -> tuple[pd.DataFrame, list[str]]:
-    df = _load_raw()
-    feature_df, feature_cols = build_feature_table(df)
-    feature_df.to_csv(FEATURE_PATH, index=False)
-    return feature_df, feature_cols
 
 
 def cmd_train_vae(args: argparse.Namespace) -> None:
